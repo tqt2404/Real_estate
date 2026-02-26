@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="property_list_template">
+        <t t-call="web.layout">
+            <t t-set="title">Danh sách Bất động sản - <t t-esc="company_name"/></t>
+            
+            <div class="container mt-5">
+                <header class="mb-4 border-bottom pb-3">
+                    <h1 class="text-primary">
+                        <i class="fa fa-home me-2"></i>Sàn giao dịch Bất động sản <t t-esc="company_name"/>
+                    </h1>
+                    <p class="text-muted">Khám phá những cơ hội đầu tư tốt nhất ngay hôm nay.</p>
+                </header>
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-0">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Tên Bất động sản</th>
+                                    <th>Mã bưu điện</th>
+                                    <th class="text-end">Giá kỳ vọng</th>
+                                    <th class="text-center">Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="properties" t-as="prop">
+                                    <tr>
+                                        <td>
+                                            <strong t-field="prop.name"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="prop.postcode" t-if="prop.postcode"/>
+                                            <span class="text-muted" t-else="">---</span>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="prop.expected_price" 
+                                                  t-options='{"widget": "monetary", "display_currency": res_company.currency_id}'/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-attf-class="badge rounded-pill #{'bg-success' if prop.state == 'offer_received' else 'bg-primary'}">
+                                                <t t-esc="dict(prop._fields['state'].selection).get(prop.state)"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <footer class="mt-5 pt-4 border-top text-center text-muted">
+                    <p>Hệ thống vận hành bởi: <strong><t t-esc="company_name"/></strong></p>
+                    <p class="small">&#169; 2026 Real Estate Management System. All rights reserved.</p>
+                </footer>
+            </div>
+        </t>
+    </template>
+</odoo>

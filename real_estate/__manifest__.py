@@ -1,4 +1,3 @@
-
 {
     'name': 'Real Estate',
     'version': '1.2',
@@ -7,7 +6,8 @@
     'summary': 'Real Estate Management',
     'description': "",
     'depends': [
-    ],
+        'base', 
+        'web'  ],
     'data': [
         'security/ir.model.access.csv',
         'security/estate_security.xml',
@@ -16,6 +16,12 @@
         'views/estate_property_tag_views.xml',
         'views/res_user_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'real_estate/static/src/components/offer_calculator/offer_calculator.js',
+            'real_estate/static/src/components/offer_calculator/offer_calculator.xml',
+        ],
+    },
     'installable': True,
     'application': True,
     'auto_install': False

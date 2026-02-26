@@ -3,4 +3,5 @@
     <menuitem id = "estate_menu_root" name = "Real Estate"/>
     <menuitem id = "estate_first_level_menu" name = "Advertisements" parent = "estate_menu_root"/>
     <menuitem id = "estate_property_menu_action" action = "estate_property_action" parent = "estate_first_level_menu"/>
+    <menuitem id = "estate_calculator_menu" name = "Offer Calculator" parent ="estate_first_level_menu" action = "action_offer_calculator" sequence="20"/>
 </odoo>
