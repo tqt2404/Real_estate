@@ -26,6 +26,11 @@
             'real_estate/static/src/components/offer_calculator/offer_input.xml',
             'real_estate/static/src/components/offer_calculator/offer_calculator.js',
             'real_estate/static/src/components/offer_calculator/offer_calculator.xml',
+            'real_estate/static/src/components/dashboard_loader.js',
+        ],
+        'real_estate.dashboard_assets': [
+            'real_estate/static/src/dashboard/**/*.js',
+            'real_estate/static/src/dashboard/**/*.xml',
         ],
     },
     'installable': True,

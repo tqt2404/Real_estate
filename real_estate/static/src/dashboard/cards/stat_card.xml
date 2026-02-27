@@ -1,0 +1,10 @@
+<templates xml:space="preserve">
+    <t t-name="real_estate.StatCard" owl="1">
+        <div class="d-flex align-items-center p-3 bg-white shadow-sm rounded border">
+            <div class="flex-grow-1">
+                <h6 class="text-muted text-uppercase mb-1"><t t-esc="props.title"/></h6>
+                <h3 class="mb-0 text-primary"><t t-esc="props.value"/></h3>
+            </div>
+        </div>
+    </t>
+</templates>

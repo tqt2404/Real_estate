@@ -100,4 +100,13 @@ class EstateProperty(models.Model):
                 raise UserError('Sold properties cannot be canceled.')
             record.state='canceled'
         return True
+    
+    @api.model
+    def get_dashboard_statistics(self):
+        return {
+            'total_properties': self.search_count([]),
+            'total_sold': self.search_count([('state', '=', 'sold')]),
+            'total_offers': self.env['estate.property.offer'].search_count([]),
+        }
+    
 
