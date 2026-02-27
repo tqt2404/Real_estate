@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="real_estate.PieChartCard" owl="1">
+        <div class="d-flex flex-column align-items-center p-3 bg-white shadow-sm rounded border h-100">
+            <h6 class="text-muted text-uppercase mb-3 w-100"><t t-esc="props.title"/></h6>
+            <div style="position: relative; height: 250px; width: 100%;">
+                <canvas t-ref="canvas"/>
+            </div>
+        </div>
+    </t>
+</templates>

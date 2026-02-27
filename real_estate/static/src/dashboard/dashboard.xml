@@ -1,17 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="real_estate.Dashboard" owl="1">
         <Layout display="display" className="'o_dashboard h-100 bg-100'">
-            <t t-set-slot="control-panel-bottom-left">
+            
+            <t t-set-slot="layout-actions">
                 <button class="btn btn-primary" t-on-click="openProperties">
                     <i class="fa fa-list me-1"/> Xem danh sách
+                </button>
+                <button class="btn btn-secondary ms-2" t-on-click="openConfig">
+                    <i class="fa fa-cog me-1"/> Cấu hình
                 </button>
             </t>
 
             <div class="container-fluid py-4">
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <h2 class="mb-0 text-primary fw-bold"><i class="fa fa-pie-chart me-2"/>Tổng quan Kinh doanh</h2>
+                    
+                    <div class="d-flex align-items-center bg-white p-2 rounded shadow-sm border">
+                        <i class="fa fa-calendar text-primary me-2 ms-1"/>
+                        <span class="me-2 fw-bold text-dark small">KỲ BÁO CÁO:</span>
+                        <select class="form-select form-select-sm border-0 cursor-pointer fw-bold text-primary" 
+                                t-on-change="onFilterChange" style="outline: none; box-shadow: none; background-color: #f8f9fa;">
+                            <option value="all" t-att-selected="state.globalFilter === 'all'">Tất cả thời gian</option>
+                            <option value="this_month" t-att-selected="state.globalFilter === 'this_month'">Tháng này</option>
+                            <option value="last_month" t-att-selected="state.globalFilter === 'last_month'">Tháng trước</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="row g-4">
-                    <t t-foreach="items" t-as="item" t-key="item_index">
-                        <div t-attf-class="col-md-{{ (item.size || 1) * 3 }} col-sm-6">
-                            <t t-component="item.Component" t-props="item.props(dashboardService.statistics)" />
+                    <t t-foreach="state.items" t-as="item" t-key="item_index">
+                        <div t-attf-class="col-md-{{ item.width || 4 }} col-sm-12">
+                            <t t-component="item.Component" t-props="item.props(statistics)" />
                         </div>
                     </t>
                 </div>

@@ -3,7 +3,7 @@ from dateutil.relativedelta import relativedelta
 from odoo.exceptions import UserError
 from odoo.tools import float_compare, float_is_zero
 from odoo.exceptions import ValidationError
-
+from dateutil.relativedelta import relativedelta 
 
 class EstateProperty(models.Model):
     _name = 'estate.property'
@@ -102,11 +102,64 @@ class EstateProperty(models.Model):
         return True
     
     @api.model
-    def get_dashboard_statistics(self):
-        return {
-            'total_properties': self.search_count([]),
-            'total_sold': self.search_count([('state', '=', 'sold')]),
-            'total_offers': self.env['estate.property.offer'].search_count([]),
-        }
-    
+    def get_dashboard_statistics(self, time_filter='all'):
+        from dateutil.relativedelta import relativedelta
+        
+        domain = []
+        today = fields.Datetime.now()
+        
+        # 1. Xử lý Global Filter
+        if time_filter == 'this_month':
+            start_of_month = today.replace(day=1, hour=0, minute=0, second=0)
+            domain.append(('create_date', '>=', start_of_month))
+        elif time_filter == 'last_month':
+            start_of_month = today.replace(day=1, hour=0, minute=0, second=0)
+            start_of_last_month = start_of_month - relativedelta(months=1)
+            domain.append(('create_date', '>=', start_of_last_month))
+            domain.append(('create_date', '<', start_of_month))
 
+        # 2. Dữ liệu Pie Chart (Theo trạng thái)
+        state_groups = self.read_group(domain, ['state'], ['state'])
+        pie_data = []
+        for group in state_groups:
+            state_key = group['state']
+            state_label = dict(self._fields['state'].selection).get(state_key, state_key)
+            pie_data.append({'label': state_label, 'key': state_key, 'value': group['state_count']})
+
+        # 3. Dữ liệu Bar Chart (Theo khu vực / Postcode)
+        postcode_groups = self.read_group(domain, ['postcode'], ['postcode'])
+        bar_data = [{'label': g['postcode'] or 'Chưa xác định', 'value': g['postcode_count']} for g in postcode_groups]
+
+        # 4. KPI Trend (Tăng trưởng)
+        thirty_days_ago = today - relativedelta(days=30)
+        sixty_days_ago = today - relativedelta(days=60)
+        current_month_count = self.search_count(domain + [('create_date', '>=', thirty_days_ago)])
+        prev_month_count = self.search_count(domain + [('create_date', '>=', sixty_days_ago), ('create_date', '<', thirty_days_ago)])
+        
+        trend_percent = 0.0
+        if prev_month_count > 0:
+            trend_percent = round(((current_month_count - prev_month_count) / prev_month_count) * 100, 1)
+        elif current_month_count > 0:
+            trend_percent = 100.0
+
+        # 5. Doanh thu & 5 Đề xuất mới nhất
+        properties = self.search(domain)
+        total_expected_revenue = sum(properties.mapped('expected_price'))
+        
+        recent_offers = self.env['estate.property.offer'].search(domain, limit=5, order='create_date desc')
+        offers_data = [{
+            'property': o.property_id.name,
+            'partner': o.partner_id.name,
+            'price': o.price,
+            'state': dict(self.env['estate.property.offer']._fields['state'].selection).get(o.state) or 'New'
+        } for o in recent_offers]
+
+        return {
+            'total_properties': len(properties),
+            'trend_percent': trend_percent,
+            'total_sold': self.search_count(domain + [('state', '=', 'sold')]),
+            'total_revenue': total_expected_revenue,
+            'pie_data': pie_data,
+            'bar_data': bar_data,
+            'recent_offers': offers_data,
+        }

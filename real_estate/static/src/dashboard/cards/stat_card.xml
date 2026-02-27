@@ -1,10 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="real_estate.StatCard" owl="1">
-        <div class="d-flex align-items-center p-3 bg-white shadow-sm rounded border">
-            <div class="flex-grow-1">
-                <h6 class="text-muted text-uppercase mb-1"><t t-esc="props.title"/></h6>
-                <h3 class="mb-0 text-primary"><t t-esc="props.value"/></h3>
+        <div class="d-flex align-items-center p-4 bg-white shadow-sm rounded border h-100 position-relative overflow-hidden">
+            <div class="flex-grow-1 z-index-1">
+                <h6 class="text-muted text-uppercase mb-2 fw-bold"><t t-esc="props.title"/></h6>
+                <div class="d-flex align-items-baseline">
+                    <h3 class="mb-0 text-dark fw-bolder me-2">
+                        <t t-if="props.isCurrency" t-esc="Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'}).format(props.value)"/>
+                        <t t-else="" t-esc="props.value"/>
+                    </h3>
+                    <span t-if="props.trend !== undefined" t-attf-class="fw-bold small {{ props.trend >= 0 ? 'text-success' : 'text-danger' }}">
+                        <i t-attf-class="fa {{ props.trend >= 0 ? 'fa-arrow-up' : 'fa-arrow-down' }} me-1"/>
+                        <t t-esc="Math.abs(props.trend)"/>%
+                    </span>
+                </div>
             </div>
+            <i t-if="props.icon" t-attf-class="fa {{props.icon}} position-absolute text-light" style="font-size: 4rem; right: -10px; bottom: -10px; opacity: 0.4;"/>
         </div>
     </t>
 </templates>
