@@ -18,6 +18,12 @@
     ],
     'assets': {
         'web.assets_backend': [
+            'real_estate/static/src/components/offer_calculator/ui_card.js',
+            'real_estate/static/src/components/offer_calculator/ui_card.xml',
+            'real_estate/static/src/components/offer_calculator/property_selector.js',
+            'real_estate/static/src/components/offer_calculator/property_selector.xml',
+            'real_estate/static/src/components/offer_calculator/offer_input.js',
+            'real_estate/static/src/components/offer_calculator/offer_input.xml',
             'real_estate/static/src/components/offer_calculator/offer_calculator.js',
             'real_estate/static/src/components/offer_calculator/offer_calculator.xml',
         ],

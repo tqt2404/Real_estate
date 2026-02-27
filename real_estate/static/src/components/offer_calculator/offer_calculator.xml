@@ -3,91 +3,37 @@
     <t t-name="real_estate.offer_calculator" owl="1">
         <div class="o_action_manager bg-200 w-100 h-100 overflow-auto py-5">
             <div class="container bg-white shadow-sm border rounded p-4" style="max-width: 650px;">
+                <h2 class="text-primary border-bottom pb-3 mb-4">Phân tích &amp; Đề xuất Giá</h2>
                 
-                <h2 class="text-primary border-bottom pb-3 mb-4">
-                    <i class="fa fa-line-chart me-2"/> Phân tích &amp; Đề xuất Giá
-                </h2>
-
-                <t t-if="state.isLoading">
-                    <div class="text-center py-5 text-muted">
-                        <i class="fa fa-circle-o-notch fa-spin fa-3x mb-3"/>
-                        <h5>Đang tải dữ liệu thị trường...</h5>
+                <t t-if="!state.isLoading and !state.errorMessage">
+                    
+                    <div class="mb-4">
+                        <PropertySelector 
+                            properties="state.properties" 
+                            selectedId="state.selectedPropertyId"
+                            onSelect="selectProperty" />
                     </div>
-                </t>
 
-                <t t-elif="state.errorMessage">
-                    <div class="alert alert-warning text-center">
-                        <i class="fa fa-exclamation-triangle fa-2x mb-2"/>
-                        <p class="mb-0"><t t-esc="state.errorMessage"/></p>
+                    <div class="mb-4">
+                        <OfferInput 
+                            expectedPrice="state.expectedPrice"
+                            offerPrice="state.offerPrice"
+                            onPriceChange="onOfferPriceChange" />
                     </div>
-                </t>
 
-                <t t-else="">
-                    <div class="row g-3 mb-4">
-                        <div class="col-12">
-                            <label class="form-label fw-bold">1. Chọn Căn Nhà Quan Tâm</label>
-                            <select class="form-select form-select-lg" t-on-change="onPropertyChange">
-                                <t t-foreach="state.properties" t-as="prop" t-key="prop.id">
-                                    <option t-att-value="prop.id" t-att-selected="prop.id === state.selectedPropertyId">
-                                        <t t-esc="prop.name"/>
-                                    </option>
-                                </t>
-                            </select>
+                    <UiCard title="'Đánh giá mức độ khả thi'" icon="'fa fa-pie-chart me-2'">
+                        <div class="d-flex align-items-center">
+                            <p class="mb-1">Độ chênh lệch:</p>
+                            <h4 t-attf-class="mb-0 ms-auto #{state.discountPercent > 0 ? 'text-danger' : 'text-success'}">
+                                <t t-esc="formatCurrency(Math.abs(state.diffAmount))"/> 
+                                (<t t-esc="Math.abs(state.discountPercent).toFixed(2)"/>%)
+                            </h4>
                         </div>
-                        
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold text-muted">Giá Chủ Nhà Mong Muốn</label>
-                            <input type="text" class="form-control bg-light" 
-                                   t-att-value="formatCurrency(state.expectedPrice)" readonly="1"/>
-                        </div>
+                    </UiCard>
 
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold text-success">Mức Giá Bạn Đề Xuất (VNĐ)</label>
-                            <input type="number" class="form-control border-success" 
-                                   t-att-value="state.offerPrice" 
-                                   t-on-input="onOfferPriceChange"/>
-                        </div>
-                    </div>
-
-                    <div class="card bg-light border-0 mb-4">
-                        <div class="card-body">
-                            <h5 class="card-title text-secondary"><i class="fa fa-pie-chart"/> Đánh giá mức giá</h5>
-                            
-                            <div class="d-flex align-items-center mt-3">
-                                <div class="flex-grow-1">
-                                    <p class="mb-1">Độ chênh lệch:</p>
-                                    <t t-if="state.discountPercent > 0">
-                                        <h4 class="text-danger mb-0">
-                                            - <t t-esc="formatCurrency(state.diffAmount)"/> 
-                                            (<t t-esc="state.discountPercent.toFixed(2)"/>%)
-                                        </h4>
-                                    </t>
-                                    <t t-elif="state.discountPercent &lt; 0">
-                                        <h4 class="text-success mb-0">
-                                            + <t t-esc="formatCurrency(Math.abs(state.diffAmount))"/> 
-                                            (<t t-esc="Math.abs(state.discountPercent).toFixed(2)"/>%)
-                                        </h4>
-                                    </t>
-                                    <t t-else="">
-                                        <h4 class="text-secondary mb-0">Khớp giá chủ nhà</h4>
-                                    </t>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="text-end">
-                        <button class="btn btn-primary btn-lg px-4" 
-                                t-on-click="submitOffer" 
-                                t-att-disabled="state.isSubmitting">
-                            <t t-if="state.isSubmitting">
-                                <i class="fa fa-spinner fa-spin me-2"/> Đang xử lý...
-                            </t>
-                            <t t-else="">
-                                <i class="fa fa-paper-plane me-2"/> Nộp Đề Xuất (Offer)
-                            </t>
-                        </button>
-                    </div>
+                    <button class="btn btn-primary w-100 btn-lg" t-on-click="submitOffer" t-att-disabled="state.isSubmitting">
+                        Nộp Đề Xuất Ngay
+                    </button>
                 </t>
             </div>
         </div>

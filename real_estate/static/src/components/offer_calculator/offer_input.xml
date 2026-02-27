@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="real_estate.offer_input" owl="1">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-muted">Giá Chủ Nhà Mong Muốn</label>
+                <input type="text" class="form-control bg-light" 
+                       t-att-value="formatCurrency(props.expectedPrice)" readonly="1"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-success">Mức Giá Bạn Đề Xuất (VNĐ)</label>
+                <input type="number" class="form-control border-success" 
+                       t-ref="inputOffer"
+                       t-att-value="props.offerPrice" 
+                       t-on-input="_onInput"/>
+            </div>
+        </div>
+    </t>
+</templates>

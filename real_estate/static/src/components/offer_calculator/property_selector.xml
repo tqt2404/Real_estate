@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="real_estate.property_selector" owl="1">
+        <div class="col-12">
+            <label class="form-label fw-bold">1. Chọn Căn Nhà Quan Tâm</label>
+            <select class="form-select form-select-lg" t-on-change="_onChange">
+                <t t-foreach="props.properties" t-as="prop" t-key="prop.id">
+                    <option t-att-value="prop.id" t-att-selected="prop.id === props.selectedId">
+                        <t t-esc="prop.name"/>
+                    </option>
+                </t>
+            </select>
+        </div>
+    </t>
+</templates>

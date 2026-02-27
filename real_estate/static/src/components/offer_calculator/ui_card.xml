@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="real_estate.ui_card" owl="1">
+        <div class="card bg-light border-0 mb-4 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-secondary">
+                    <i t-if="props.icon" t-att-class="props.icon"/> <t t-esc="props.title"/>
+                </h5>
+                <div class="mt-3">
+                    <t t-slot="default"/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

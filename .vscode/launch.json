@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "1. Odoo: Khởi động Nhanh (Không Update)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/opt/odoo/odoo/odoo-bin",
+            "console": "integratedTerminal",
+            "args": [
+                "--config=/opt/odoo/demo.conf",
+                "--dev=all"
+            ],
+            "python": "/opt/odoo/venv/bin/python",
+            "justMyCode": false
+        },
+        {
+            "name": "2. Odoo: Debug & Update module Real Estate",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/opt/odoo/odoo/odoo-bin",
+            "console": "integratedTerminal",
+            "args": [
+                "--config=/opt/odoo/demo.conf",
+                "-u", "real_estate,estate_account",
+                "--dev=all"
+            ],
+            "python": "/opt/odoo/venv/bin/python",
+            "justMyCode": false
+        }
+    ]
+}
